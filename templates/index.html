@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk</title>
+    <script src="https://kit.fontawesome.com/47101d2035.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
+    <style>
+        /* Gradient animated background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #2a2c2c, #080808, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 5s ease infinite;
+            flex-direction: column;
+        }
+
+       
+        /* Top navbar fix */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Card-like container for form */
+        .form-container {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        h1 {
+            color: #d2dddd;
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            padding-left: 12px;
+            height: 45px;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #e74c3c;
+            border: none;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.5);
+        }
+
+        /* Adjust content for navbar height */
+        .container {
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand font-weight-bold" href="#">Predictive maintenance for industrial equipment</a>
+        <div class="ml-auto d-flex">
+            <a class="nav-link text-white" href="{% url 'home' %}">Home</a>
+            <a class="nav-link text-white" href="{% url 'index' %}">Predict</a>
+           
+            <a class="nav-link text-white" href="{% url 'logout' %}">Logout</a>
+            
+        </div>
+    </nav>
+
+    <!-- Form -->
+    <div class="container">
+        <h1>Predictive maintenance for industrial equipment</h1>
+        <div class="row justify-content-md-center">
+            <div class="col-md-8 form-container">
+                <form action="result">
+                    {% csrf_token %}
+                    
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Type:</label>
+                        <div class="col-sm-9">
+                            <select class="form-control" name="Type" required>
+                                <option value="">Select Type</option>
+                                <option value="L">L</option>
+                                <option value="M">M</option>
+                                <option value="H">H</option>
+                            </select>
+                        </div>
+                    </div>
+                
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Air Temperature [K]:</label>
+                        <div class="col-sm-9">
+                            <input type="number" step="0.1" class="form-control" name="Air_temperature" placeholder="Enter Air Temperature in Kelvin" required>
+                        </div>
+                    </div>
+                
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Process Temperature [K]:</label>
+                        <div class="col-sm-9">
+                            <input type="number" step="0.1" class="form-control" name="Process_temperature" placeholder="Enter Process Temperature in Kelvin" required>
+                        </div>
+                    </div>
+                
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Rotational Speed [rpm]:</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="Rotational_speed" placeholder="Enter Rotational Speed in RPM" required>
+                        </div>
+                    </div>
+                
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Torque [Nm]:</label>
+                        <div class="col-sm-9">
+                            <input type="number" step="0.1" class="form-control" name="Torque" placeholder="Enter Torque in Nm" required>
+                        </div>
+                    </div>
+                
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label form-label">Tool Wear [min]:</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control" name="Tool_wear" placeholder="Enter Tool Wear in Minutes" required>
+                        </div>
+                    </div>
+                
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">Predict</button>
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
